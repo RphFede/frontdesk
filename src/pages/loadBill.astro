@@ -2,9 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 // 1. Obtenemos los proveedores desde nuestra API al cargar la página
-const response = await fetch("http://127.0.0.1:5000/api/suppliers");
-const data = await response.json();
-const suppliers = data.suppliers || []; // Usamos un array vacío si falla
+// const response = await fetch("http://127.0.0.1:5000/api/suppliers");
+// const data = await response.json();
+// const suppliers = data.suppliers || []; // Usamos un array vacío si falla
+const suppliers = [
+  { id: 1, name: "Proveedor de Prueba 1", cuit: "30-12345678-9" },
+  { id: 2, name: "Proveedor de Prueba 2", cuit: "30-98765432-1" },
+];
 ---
 
 <BaseLayout>
