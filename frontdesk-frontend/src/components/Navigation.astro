@@ -3,31 +3,39 @@ interface NavigationItem {
   icon: string;
   label: string;
   customClass?: string;
-  target?: string;
   href: string;
 }
 
 const navigationItems: NavigationItem[] = [
   {
-    icon: "/svg/dollar.svg",
-    label: "Resumen",
+    icon: "/svg/dashboard.svg",
+    label: "Panel",
     customClass: "nav-dashboard",
-    target: "dashboard",
     href: "/"
+  },
+  {
+    icon: "/svg/entry.svg",
+    label: "Mesa de Entradas",
+    customClass: "nav-entries",
+    href: "/entries"
   },
   {
     icon: "/svg/bill.svg",
     label: "Cargar Factura",
     customClass: "nav-loadbill",
-    target: "loadbill",
     href: "/loadbill"
   },
   {
     icon: "/svg/bill-list.svg",
-    label: "Listado de facturas",
+    label: "Facturas",
     customClass: "nav-invoices",
-    target: "invoices",
     href: "/invoices"
+  },
+  {
+    icon: "/svg/funds.svg",
+    label: "Fondos",
+    customClass: "nav-funds",
+    href: "/funds"
   },
   {
     icon: "/svg/settings.svg",
@@ -37,222 +45,217 @@ const navigationItems: NavigationItem[] = [
   }
 ];
 
-const gradientMapping: Record<string, string> = {
-  orange: "linear-gradient(90deg, #FF8C00, #FFA500)",
-  lightBlue: "linear-gradient(90deg, #87CEEB, #ADD8E6)",
-  offWhite: "#F5F5F5"
-};
-
-// Obtenemos la ruta actual del lado del servidor
 const { pathname } = Astro.url;
 ---
 
-<nav>
-  {navigationItems.map((item) => (
-    <a
-      href={item.href}
-      class={`button-wrapper ${item.href === pathname ? 'active' : ''}`.trim()}
-      aria-label={item.label}
-      data-target={item.target}
+<nav class="sdu-nav">
+  <div class="nav-header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+    </div>
+    <div class="nav-title">
+      <span class="title-main">SDU</span>
+      <span class="title-sub">Habilitación C</span>
+    </div>
+  </div>
+  
+  <div class="nav-items">
+    {navigationItems.map((item) => (
+      <a
+        href={item.href}
+        class={`nav-item ${item.href === pathname ? 'active' : ''}`}
+        aria-label={item.label}
       >
-      <button
-        type="button"
-        class={`btn-layout ${item.customClass || ""}`}
-        >
-        <div class="icon-wrapper">
-          <span class="btn-layout__back"></span>
-          <span class="btn-layout__front">
-            <span class="btn-layout__icon" aria-hidden="true">
-              <img
-                src={item.icon}
-                alt={item.label}
-                width="24"
-                height="24"
-              />
-            </span>
-          </span>
-        </div>
-        <span class="btn-label">{item.label}</span>
-      </button>
-    </a>
-  ))}
+        <span class="nav-icon">
+          <img src={item.icon} alt="" width="22" height="22" />
+        </span>
+        <span class="nav-label">{item.label}</span>
+      </a>
+    ))}
+  </div>
+  
+  <div class="nav-footer">
+    <div class="user-info">
+      <div class="user-avatar">A</div>
+      <div class="user-details">
+        <span class="user-name">Administrador</span>
+        <span class="user-role">SDU - Córdoba</span>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <style lang="stylus">
-nav
-  width 10rem
-  background #ffffff // offWhite
-  border-right 1px solid #E0E0E0 // a lighter border
+.sdu-nav
+  width 260px
+  background var(--bg-secondary)
+  border-right 1px solid var(--border-color)
   display flex
   flex-direction column
-  justify-content space-evenly
-  align-items center
-    
+  height 100%
+  
   @media (max-width: 768px)
-    width 200px
-      
+    width 80px
+    
   @media (max-width: 640px)
     display none
 
-a
-  text-decoration none
-
-.button-wrapper
+.nav-header
+  padding 1.5rem
   display flex
-  flex-direction column
   align-items center
-  position relative
-
-.icon-wrapper
-  position relative
-  width 4.5em
-  height 4.5em
-  perspective 24em
-  transform-style preserve-3d
-
-.btn-layout
-  background-color transparent
-  border none
-  outline none
-  width 100%
-  height 100%
-  -webkit-tap-highlight-color transparent
-  cursor pointer
-  display flex
-  flex-direction column
-  align-items center
+  gap 1rem
+  border-bottom 1px solid var(--border-color)
   
-  &__back,
-  &__front
-    transition opacity 0.3s cubic-bezier(0.83, 0, 0.17, 1), transform 0.3s cubic-bezier(0.83, 0, 0.17, 1)
-    border-radius 1.25em
-    position absolute
-    top 0
-    left 0
-    width 100%
-    height 100%
-  
-  &__back
-    background linear-gradient(#87CEEB, #ADD8E6) // lightBlue default
-    box-shadow 0.5em -0.5em 0.75em hsla(223, 10%, 10%, 0.15)
-    display block
-    transform rotate(15deg)
-    transform-origin 100% 100%
-    transition background 0.3s ease, transform 0.3s cubic-bezier(0.83, 0, 0.17, 1)
-  
-  &__front
-    background-color hsla(0, 0%, 100%, 0.15)
-    box-shadow 0 0 0 0.1em hsla(0, 0%, 100%, 0.3) inset
-    backdrop-filter blur(0.75em)
-    -webkit-backdrop-filter blur(0.75em)
-    display flex
-    transform-origin 80% 50%
-  
-  &__icon
-    margin auto
-    width 1.5em
-    height 1.5em
-    display flex
-    align-items center
+  @media (max-width: 768px)
+    padding 1rem
     justify-content center
-    
-    img
-      width 100%
-      height 100%
-      object-fit contain
 
-.btn-label
-  font-size 1em
-  white-space nowrap
-  text-align center
-  line-height 2
-  opacity 0
-  margin-top 0.5em
-  transition opacity 0.3s, transform 0.3s
-  transform translateY(-10px)
-  color #333 // Dark text for light theme
-  font-weight 500
+.logo
+  width 42px
+  height 42px
+  background linear-gradient(135deg, var(--accent-primary), var(--accent-hover))
+  border-radius 10px
+  display flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+  
+  svg
+    width 24px
+    height 24px
+    color white
 
-.button-wrapper:hover .btn-label,
-.button-wrapper:focus-within .btn-label,
-.button-wrapper.active .btn-label
-  opacity 1
-  transform translateY(0)
+.nav-title
+  display flex
+  flex-direction column
+  
+  @media (max-width: 768px)
+    display none
 
-.button-wrapper:hover .btn-layout__back,
-.button-wrapper:focus-within .btn-layout__back,
-.button-wrapper.active .btn-layout__back
-  background linear-gradient(#FF8C00, #FFA500) // orange
-  transform rotate(25deg) translate3d(-0.5em, -0.5em, 0.5em)
-
-.button-wrapper:hover .btn-layout__front,
-.button-wrapper:focus-within .btn-layout__front,
-.button-wrapper.active .btn-layout__front
-  transform translateZ(2em)
-
-.button-wrapper.active
-  animation activeGlow 0.3s ease-in-out
-
-.button-wrapper.active .btn-layout__back
-  box-shadow 0.5em -0.5em 1.5em hsla(223, 10%, 10%, 0.25)
-
-.button-wrapper.active .btn-layout__front
-  background-color hsla(0, 0%, 100%, 0.25)
-  box-shadow 0 0 0 0.15em hsla(0, 0%, 100%, 0.4) inset
-
-.button-wrapper.active .btn-label
+.title-main
+  font-size 1.25rem
   font-weight 700
-  color #FF8C00 // orange for active state
+  color var(--text-primary)
+  letter-spacing 1px
 
-// Animaciones
-@keyframes activeGlow
-  0%
-    filter brightness(1)
-  50%
-    filter brightness(1.1)
-  100%
-    filter brightness(1)
+.title-sub
+  font-size 0.7rem
+  color var(--text-secondary)
+  text-transform uppercase
+  letter-spacing 0.5px
 
-// Responsive design
-@media (min-width: 768px)
-  .icon-btns
-    max-width 120px
+.nav-items
+  flex 1
+  padding 1rem 0.75rem
+  display flex
+  flex-direction column
+  gap 0.25rem
+  overflow-y auto
 
-@media (max-width: 640px)
-  .icon-btns
-    gap 1.2rem
-    padding 1rem 0
-    max-width 100px
+.nav-item
+  display flex
+  align-items center
+  gap 0.875rem
+  padding 0.875rem 1rem
+  border-radius 8px
+  text-decoration none
+  color var(--text-secondary)
+  transition all 0.2s ease
+  position relative
   
-  .icon-btn
-    width 3.5em
-    height 3.5em
+  &:hover
+    background var(--bg-hover)
+    color var(--text-primary)
     
-    &__label
-      font-size 0.9em
+  &.active
+    background rgba(247, 129, 102, 0.15)
+    color var(--accent-primary)
+    
+    &::before
+      content ''
+      position absolute
+      left 0
+      top 50%
+      transform translateY(-50%)
+      width 3px
+      height 60%
+      background var(--accent-primary)
+      border-radius 0 2px 2px 0
+      
+  @media (max-width: 768px)
+    padding 0.75rem
+    justify-content center
+
+.nav-icon
+  width 24px
+  height 24px
+  display flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+  
+  img
+    filter invert(0.7)
+    opacity 0.8
+    
+  .active & img
+    filter invert(0.6) sepia(1) saturate(2) hue-rotate(330deg)
+    opacity 1
+
+.nav-label
+  font-size 0.9rem
+  font-weight 500
+  white-space nowrap
+  
+  @media (max-width: 768px)
+    display none
+
+.nav-footer
+  padding 1rem
+  border-top 1px solid var(--border-color)
+
+.user-info
+  display flex
+  align-items center
+  gap 0.75rem
+  padding 0.75rem
+  background var(--bg-card)
+  border-radius 8px
+  
+  @media (max-width: 768px)
+    padding 0.5rem
+    justify-content center
+
+.user-avatar
+  width 36px
+  height 36px
+  background var(--accent-primary)
+  border-radius 50%
+  display flex
+  align-items center
+  justify-content center
+  color white
+  font-weight 600
+  font-size 0.9rem
+  flex-shrink 0
+
+.user-details
+  display flex
+  flex-direction column
+  
+  @media (max-width: 768px)
+    display none
+
+.user-name
+  font-size 0.875rem
+  font-weight 600
+  color var(--text-primary)
+
+.user-role
+  font-size 0.7rem
+  color var(--text-secondary)
 </style>
-
-<script>
-/* // Función para actualizar el estado activo de los enlaces de navegación
-  function updateActiveNavLinks() {
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('nav .button-wrapper');
-    
-    navLinks.forEach(link => {
-      // Comparamos la ruta del enlace con la ruta actual
-      const href = link.getAttribute('href');
-      if (href === currentPath) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
-  }
-
-  // Ejecutar cuando la página se carga inicialmente
-  updateActiveNavLinks();
-  
-  // Ejecutar cuando hay una transición de página con Astro
-  document.addEventListener('astro:page-load', updateActiveNavLinks); */
-</script>
-

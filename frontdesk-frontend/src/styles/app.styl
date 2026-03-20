@@ -1,19 +1,26 @@
-// Variables CSS
+// Variables CSS - Dark Theme SDU
 :root
-  --bg-primary #F5F5F5 // offWhite
-  --bg-secondary #FFFFFF // white
-  --bg-card #FFFFFF // white
-  --text-primary #333333 // dark grey
-  --text-secondary #666666 // medium grey
-  --accent-primary #FF8C00 // orange
-  --accent-hover #FFA500 // light orange
-  --border-color #E0E0E0 // light grey
-  --success-color #4CAF50 // green
-  --warning-color #FFC107 // amber
-  --error-color #F44336 // red
-  --table-hover #F0F0F0 // very light grey
+  --bg-primary #0d1117
+  --bg-secondary #161b22
+  --bg-card #21262d
+  --bg-input #0d1117
+  --bg-hover #30363d
+  --bg-disabled #161b22
+  --text-primary #c9d1d9
+  --text-secondary #8b949e
+  --text-muted #484f58
+  --accent-primary #f78166
+  --accent-secondary #58a6ff
+  --accent-hover #ffa657
+  --border-color #30363d
+  --border-subtle #21262d
+  --success-color #3fb950
+  --warning-color #d29922
+  --error-color #f85149
+  --info-color #58a6ff
+  --table-hover #161b22
+  --shadow-color rgba(0, 0, 0, 0.4)
 
-// Reset básico
 *
   margin 0
   padding 0
@@ -27,20 +34,22 @@ html, body
   overflow hidden
 
 body
+  background var(--bg-primary)
   color var(--text-primary)
-  font-family 'Segoe UI', system-ui, sans-serif
+  font-family 'Segoe UI', system-ui, -apple-system, sans-serif
   font-size 14px
   line-height 1.5
 
 .view-container
-  max-width 1200px
+  max-width 1400px
   margin 0 auto
   padding 1.5rem
 
 h1
-  font-size 1.5rem
+  font-size 1.75rem
   font-weight 600
-  margin-bottom 1rem
+  margin-bottom 1.5rem
+  color var(--text-primary)
 
 h2, h3
   color var(--text-primary)
@@ -61,17 +70,23 @@ table
   overflow hidden
   
   th, td
-    padding 0.75rem
+    padding 0.875rem 1rem
     text-align left
     border-bottom 1px solid var(--border-color)
   
   th
     background var(--bg-secondary)
     font-weight 600
-    color var(--text-primary)
+    color var(--text-secondary)
+    text-transform uppercase
+    font-size 0.75rem
+    letter-spacing 0.5px
   
   tr:hover
     background var(--table-hover)
+
+  tbody tr
+    transition background 0.2s ease
 
 button
   border none
@@ -80,18 +95,22 @@ button
   font-family inherit
 
 input, select, textarea
-  background var(--bg-secondary)
+  background var(--bg-input)
   border 1px solid var(--border-color)
   color var(--text-primary)
-  padding 0.5rem
-  border-radius 4px
+  padding 0.75rem
+  border-radius 6px
   font-family inherit
+  font-size 0.9rem
   
   &:focus
     outline none
     border-color var(--accent-primary)
+    box-shadow 0 0 0 3px rgba(247, 129, 102, 0.15)
 
-// Scrollbars
+  &::placeholder
+    color var(--text-muted)
+
 ::-webkit-scrollbar
   width 8px
   height 8px
@@ -104,7 +123,7 @@ input, select, textarea
   border-radius 4px
   
   &:hover
-    background var(--text-secondary)
+    background var(--text-muted)
 
 .modal
   position fixed
@@ -112,7 +131,7 @@ input, select, textarea
   left 0
   width 100%
   height 100%
-  background rgba(0, 0, 0, 0.5)
+  background rgba(0, 0, 0, 0.7)
   display flex
   align-items center
   justify-content center
@@ -123,24 +142,120 @@ input, select, textarea
     opacity 0
     pointer-events none
 
+  &.hidden
+    display none
+
 .modal-content
   background var(--bg-card)
   padding 2rem
-  border-radius 8px
-  width 400px
-  box-shadow 0 4px 15px rgba(0, 0, 0, 0.2)
+  border-radius 12px
+  width 90%
+  max-width 500px
+  box-shadow 0 8px 32px var(--shadow-color)
+  border 1px solid var(--border-color)
 
-#add-supplier
-  background-color var(--accent-primary)
-  color white
-  border-radius 50%
-  width 36px
-  height 36px
-  font-size 1.5rem
-  line-height 36px
-  text-align center
+.status-badge
+  padding 0.35rem 0.75rem
+  border-radius 6px
+  font-size 0.75rem
+  font-weight 600
+  text-transform uppercase
+  letter-spacing 0.3px
+  display inline-block
+
+  &.pending, &.pendiente
+    background rgba(210, 153, 34, 0.2)
+    color var(--warning-color)
+  
+  &.paid, &.pagada, &.aprobada
+    background rgba(63, 185, 80, 0.2)
+    color var(--success-color)
+  
+  &.overdue, &.vencida
+    background rgba(248, 81, 73, 0.2)
+    color var(--error-color)
+  
+  &.processing, &.procesando
+    background rgba(88, 166, 255, 0.2)
+    color var(--info-color)
+  
+  &.rejected, &.rechazada
+    background rgba(248, 81, 73, 0.2)
+    color var(--error-color)
+
+.card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  padding 1.5rem
+  box-shadow 0 2px 8px var(--shadow-color)
+
+.btn
+  padding 0.75rem 1.5rem
+  border none
+  border-radius 6px
+  font-weight 500
+  font-size 0.875rem
   cursor pointer
-  transition background-color 0.3s ease
+  transition all 0.2s ease
+  display inline-flex
+  align-items center
+  justify-content center
+  gap 0.5rem
 
-  &:hover
-    background-color var(--accent-hover)
+  &.primary
+    background var(--accent-primary)
+    color white
+    
+    &:hover
+      background var(--accent-hover)
+      transform translateY(-1px)
+      
+  &.secondary
+    background var(--bg-hover)
+    color var(--text-primary)
+    border 1px solid var(--border-color)
+    
+    &:hover
+      background var(--border-color)
+  
+  &.success
+    background var(--success-color)
+    color white
+    
+    &:hover
+      background #2ea043
+  
+  &.danger
+    background var(--error-color)
+    color white
+    
+    &:hover
+      background #da3633
+
+  &.sm
+    padding 0.5rem 1rem
+    font-size 0.8rem
+
+.empty-state
+  text-align center
+  padding 3rem 1rem
+  color var(--text-secondary)
+  
+  .icon
+    font-size 3rem
+    margin-bottom 1rem
+    opacity 0.5
+  
+  p
+    font-size 0.95rem
+
+.sr-only
+  position absolute
+  width 1px
+  height 1px
+  padding 0
+  margin -1px
+  overflow hidden
+  clip rect(0, 0, 0, 0)
+  border 0

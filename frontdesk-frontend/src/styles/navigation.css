@@ -1,6 +1,5 @@
 /**
- * Estilos para el sistema de navegación SPA
- * Incluye estados de carga, transiciones y feedback visual
+ * Estilos para el sistema SDU - Dark Theme
  */
 
 /* Estados de carga */
@@ -18,8 +17,8 @@
   width: 40px;
   height: 40px;
   margin: -20px 0 0 -20px;
-  border: 3px solid #f3f3f3;
-  border-top: 3px solid #007bff;
+  border: 3px solid var(--border-color);
+  border-top: 3px solid var(--accent-primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   z-index: 1000;
@@ -46,19 +45,19 @@
   transform: translateY(0);
 }
 
-/* Estilos para notificaciones toast */
+/* Notificaciones toast */
 .toast {
   position: fixed;
   top: 20px;
   right: 20px;
   padding: 12px 20px;
-  border-radius: 6px;
+  border-radius: 8px;
   color: white;
   font-weight: 500;
   z-index: 10000;
   transform: translateX(100%);
   transition: transform 0.3s ease-in-out;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .toast.show {
@@ -66,36 +65,36 @@
 }
 
 .toast.success {
-  background-color: #28a745;
+  background-color: var(--success-color);
 }
 
 .toast.error {
-  background-color: #dc3545;
+  background-color: var(--error-color);
 }
 
 .toast.warning {
-  background-color: #ffc107;
-  color: #212529;
+  background-color: var(--warning-color);
+  color: #0d1117;
 }
 
 .toast.info {
-  background-color: #17a2b8;
+  background-color: var(--info-color);
 }
 
-/* Estilos para elementos de lista */
+/* Elementos de lista */
 .item {
   padding: 16px;
-  border: 1px solid #e9ecef;
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   margin-bottom: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  background: white;
+  background: var(--bg-card);
 }
 
 .item:hover {
-  border-color: #007bff;
-  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.1);
+  border-color: var(--accent-primary);
+  box-shadow: 0 2px 8px rgba(247, 129, 102, 0.15);
   transform: translateY(-1px);
 }
 
@@ -109,13 +108,13 @@
   margin: 0;
   font-size: 16px;
   font-weight: 600;
-  color: #212529;
+  color: var(--text-primary);
 }
 
 .info p {
   margin: 0;
   font-size: 14px;
-  color: #6c757d;
+  color: var(--text-secondary);
 }
 
 .amount-section {
@@ -128,106 +127,36 @@
 .amount {
   font-size: 18px;
   font-weight: 700;
-  color: #28a745;
+  color: var(--success-color);
 }
 
-/* Estados */
-.status {
-  padding: 4px 8px;
+/* Estados de formularios */
+.form.loading {
+  position: relative;
+}
+
+.form.loading input,
+.form.loading select,
+.form.loading textarea {
+  background-color: var(--bg-hover);
+  pointer-events: none;
+}
+
+.form.loading::after {
+  content: 'Cargando...';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg-card);
+  padding: 10px 20px;
   border-radius: 4px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.pending {
-  background-color: #fff3cd;
-  color: #856404;
-  border: 1px solid #ffeaa7;
-}
-
-.paid {
-  background-color: #d4edda;
-  color: #155724;
-  border: 1px solid #c3e6cb;
-}
-
-.overdue {
-  background-color: #f8d7da;
-  color: #721c24;
-  border: 1px solid #f5c6cb;
-}
-
-.cancelled {
-  background-color: #e2e3e5;
-  color: #383d41;
-  border: 1px solid #d6d8db;
-}
-
-.processing {
-  background-color: #cce7ff;
-  color: #004085;
-  border: 1px solid #b3d7ff;
-}
-
-/* Botones de acción */
-.btn-view, .edit {
-  padding: 6px 12px;
-  border: none;
-  border-radius: 4px;
-  font-size: 12px;
   font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-left: 4px;
+  color: var(--text-secondary);
+  z-index: 100;
 }
 
-.btn-view {
-  background-color: #007bff;
-  color: white;
-}
-
-.btn-view:hover {
-  background-color: #0056b3;
-  transform: translateY(-1px);
-}
-
-.edit {
-  background-color: #28a745;
-  color: white;
-}
-
-.edit:hover {
-  background-color: #1e7e34;
-  transform: translateY(-1px);
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-  .toast {
-    right: 10px;
-    left: 10px;
-    transform: translateY(-100%);
-  }
-  
-  .toast.show {
-    transform: translateY(0);
-  }
-  
-  .item {
-    padding: 12px;
-  }
-  
-  .info h4 {
-    font-size: 14px;
-  }
-  
-  .amount {
-    font-size: 16px;
-  }
-}
-
-/* Animaciones adicionales */
+/* Animaciones */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -241,30 +170,4 @@
 
 .fade-in {
   animation: fadeIn 0.3s ease-out;
-}
-
-/* Estados de formulario */
-.form.loading {
-  position: relative;
-}
-
-.form.loading input,
-.form.loading select,
-.form.loading textarea {
-  background-color: #f8f9fa;
-  pointer-events: none;
-}
-
-.form.loading::after {
-  content: 'Cargando...';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.9);
-  padding: 10px 20px;
-  border-radius: 4px;
-  font-weight: 500;
-  color: #6c757d;
-  z-index: 100;
 }

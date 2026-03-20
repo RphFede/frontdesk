@@ -1,0 +1,482 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+---
+
+<BaseLayout>
+  <section class="entries-page">
+    <header class="page-header">
+      <div>
+        <h1>Mesa de Entradas</h1>
+        <p class="subtitle">Registro de expedientes y entradas</p>
+      </div>
+      <button class="btn primary" id="newEntryBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nueva Entrada
+      </button>
+    </header>
+
+    <div class="toolbar">
+      <div class="left">
+        <input type="text" id="searchInput" placeholder="Buscar por número, proveedor...">
+        <select id="statusFilter">
+          <option value="">Todos los estados</option>
+          <option value="ingresado">Ingresado</option>
+          <option value="en_revision">En Revisión</option>
+          <option value="aprobado">Aprobado</option>
+          <option value="rechazado">Rechazado</option>
+        </select>
+        <input type="date" id="dateFrom" placeholder="Desde">
+        <input type="date" id="dateTo" placeholder="Hasta">
+      </div>
+      <div class="right">
+        <button class="btn secondary" id="clearFiltersBtn">Limpiar</button>
+        <button class="btn secondary" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exportar
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nro. Entrada</th>
+            <th>Fecha</th>
+            <th>Expediente</th>
+            <th>Proveedor</th>
+            <th>Fojas</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="entriesTableBody">
+          <tr class="empty-row">
+            <td colspan="8">
+              <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <p>No hay entradas registradas</p>
+                <span>Haga clic en "Nueva Entrada" para comenzar</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <button id="prevPage" disabled>Anterior</button>
+      <span id="pageInfo">Página 1 de 1</span>
+      <button id="nextPage" disabled>Siguiente</button>
+    </div>
+  </section>
+
+  <div id="entryModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Nueva Entrada</h3>
+        <button class="close-btn" id="closeModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="entryForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="entryNumber">Nro. de Entrada *</label>
+            <input type="text" id="entryNumber" required placeholder="Ej: 2026-0001">
+          </div>
+          <div class="form-group">
+            <label for="entryDate">Fecha de Entrada *</label>
+            <input type="date" id="entryDate" required>
+          </div>
+          <div class="form-group">
+            <label for="expedienteNumber">Nro. de Expediente *</label>
+            <input type="text" id="expedienteNumber" required placeholder="Ej: 2026-SDU-0001">
+          </div>
+          <div class="form-group">
+            <label for="fojas">Cantidad de Fojas *</label>
+            <input type="number" id="fojas" required min="1" placeholder="Cantidad">
+          </div>
+          <div class="form-group">
+            <label for="supplier">Proveedor/Remitente *</label>
+            <input type="text" id="supplier" required placeholder="Nombre del proveedor">
+          </div>
+          <div class="form-group">
+            <label for="cuit">CUIT</label>
+            <input type="text" id="cuit" placeholder="00-00000000-0">
+          </div>
+          <div class="form-group full">
+            <label for="description">Descripción/Detalle *</label>
+            <textarea id="description" required placeholder="Descripción del expediente..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="amount">Monto</label>
+            <input type="number" id="amount" step="0.01" min="0" placeholder="$0.00">
+          </div>
+          <div class="form-group">
+            <label for="status">Estado</label>
+            <select id="status">
+              <option value="ingresado">Ingresado</option>
+              <option value="en_revision">En Revisión</option>
+              <option value="aprobado">Aprobado</option>
+              <option value="rechazado">Rechazado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn secondary" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="btn primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="stylus">
+.entries-page
+  padding 2rem
+  height 100%
+  overflow-y auto
+
+.page-header
+  display flex
+  justify-content space-between
+  align-items flex-start
+  margin-bottom 1.5rem
+
+  h1
+    margin-bottom 0.25rem
+
+  .subtitle
+    color var(--text-secondary)
+    font-size 0.9rem
+
+.toolbar
+  display flex
+  justify-content space-between
+  align-items center
+  gap 1rem
+  margin-bottom 1.5rem
+  padding 1rem 1.25rem
+  background var(--bg-card)
+  border-radius 10px
+  border 1px solid var(--border-color)
+
+  .left, .right
+    display flex
+    gap 0.75rem
+    flex-wrap wrap
+
+  input, select
+    padding 0.625rem 0.875rem
+    font-size 0.875rem
+
+  #searchInput
+    min-width 250px
+
+.table-container
+  background var(--bg-card)
+  border-radius 12px
+  border 1px solid var(--border-color)
+  overflow hidden
+  margin-bottom 1rem
+
+  table
+    border-radius 0
+
+    th
+      font-size 0.75rem
+
+    td
+      font-size 0.875rem
+
+.empty-state
+  padding 3rem
+  text-align center
+  color var(--text-secondary)
+
+  svg
+    opacity 0.4
+    margin-bottom 1rem
+
+  p
+    font-size 1rem
+    margin-bottom 0.5rem
+
+  span
+    font-size 0.85rem
+    color var(--text-muted)
+
+.form-grid
+  display grid
+  grid-template-columns repeat(2, 1fr)
+  gap 1rem
+
+  @media (max-width: 640px)
+    grid-template-columns 1fr
+
+.form-group
+  &.full
+    grid-column 1 / -1
+
+  label
+    display block
+    font-size 0.8rem
+    font-weight 500
+    color var(--text-secondary)
+    margin-bottom 0.5rem
+
+  input, select, textarea
+    width 100%
+    padding 0.75rem
+    font-size 0.9rem
+
+  textarea
+    min-height 80px
+    resize vertical
+
+.form-actions
+  display flex
+  justify-content flex-end
+  gap 0.75rem
+  margin-top 1.5rem
+  padding-top 1.5rem
+  border-top 1px solid var(--border-color)
+
+.modal-header
+  display flex
+  justify-content space-between
+  align-items center
+  margin-bottom 1.5rem
+
+  h3
+    font-size 1.1rem
+    font-weight 600
+
+.close-btn
+  background none
+  border none
+  padding 0.5rem
+  cursor pointer
+  color var(--text-secondary)
+  border-radius 6px
+
+  &:hover
+    background var(--bg-hover)
+    color var(--text-primary)
+
+.pagination
+  display flex
+  justify-content center
+  align-items center
+  gap 1rem
+
+  button
+    padding 0.5rem 1rem
+    font-size 0.875rem
+
+    &:disabled
+      opacity 0.5
+      cursor not-allowed
+
+#pageInfo
+  font-size 0.875rem
+  color var(--text-secondary)
+</style>
+
+<script>
+  let entries: any[] = [];
+  let filteredEntries: any[] = [];
+  let currentPage = 1;
+  const itemsPerPage = 15;
+
+  const modal = document.getElementById('entryModal');
+  const form = document.getElementById('entryForm') as HTMLFormElement;
+  const modalTitle = document.getElementById('modalTitle');
+  const entriesTableBody = document.getElementById('entriesTableBody');
+
+  function formatDate(dateStr: string) {
+    return new Date(dateStr).toLocaleDateString('es-AR');
+  }
+
+  function formatCurrency(amount: number) {
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(amount);
+  }
+
+  function getStatusBadge(status: string) {
+    const statusMap: Record<string, { label: string; class: string }> = {
+      'ingresado': { label: 'Ingresado', class: 'processing' },
+      'en_revision': { label: 'En Revisión', class: 'pending' },
+      'aprobado': { label: 'Aprobado', class: 'paid' },
+      'rechazado': { label: 'Rechazado', class: 'overdue' }
+    };
+    const info = statusMap[status] || { label: status, class: '' };
+    return `<span class="status-badge ${info.class}">${info.label}</span>`;
+  }
+
+  function renderTable() {
+    if (!entriesTableBody) return;
+    
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const endIndex = startIndex + itemsPerPage;
+    const pageEntries = filteredEntries.slice(startIndex, endIndex);
+
+    if (pageEntries.length === 0) {
+      entriesTableBody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="8">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              <p>No hay entradas registradas</p>
+              <span>Haga clic en "Nueva Entrada" para comenzar</span>
+            </div>
+          </td>
+        </tr>`;
+      return;
+    }
+
+    entriesTableBody.innerHTML = pageEntries.map(entry => `
+      <tr data-id="${entry.id}">
+        <td><strong>${entry.number}</strong></td>
+        <td>${formatDate(entry.date)}</td>
+        <td>${entry.expediente}</td>
+        <td>${entry.supplier}</td>
+        <td>${entry.fojas}</td>
+        <td>${entry.amount ? formatCurrency(entry.amount) : '-'}</td>
+        <td>${getStatusBadge(entry.status)}</td>
+        <td>
+          <button class="btn sm secondary" onclick="editEntry(${entry.id})">Editar</button>
+          <button class="btn sm danger" onclick="deleteEntry(${entry.id})">Eliminar</button>
+        </td>
+      </tr>
+    `).join('');
+
+    updatePagination();
+  }
+
+  function updatePagination() {
+    const totalPages = Math.ceil(filteredEntries.length / itemsPerPage);
+    const prevBtn = document.getElementById('prevPage') as HTMLButtonElement;
+    const nextBtn = document.getElementById('nextPage') as HTMLButtonElement;
+    const pageInfo = document.getElementById('pageInfo');
+
+    if (prevBtn) prevBtn.disabled = currentPage === 1;
+    if (nextBtn) nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+    if (pageInfo) pageInfo.textContent = `Página ${currentPage} de ${totalPages || 1}`;
+  }
+
+  function applyFilters() {
+    const searchTerm = (document.getElementById('searchInput') as HTMLInputElement).value.toLowerCase();
+    const statusValue = (document.getElementById('statusFilter') as HTMLSelectElement).value;
+
+    filteredEntries = entries.filter(entry => {
+      const matchesSearch = !searchTerm || 
+        entry.number.toLowerCase().includes(searchTerm) ||
+        entry.supplier.toLowerCase().includes(searchTerm) ||
+        entry.expediente.toLowerCase().includes(searchTerm);
+      const matchesStatus = !statusValue || entry.status === statusValue;
+      return matchesSearch && matchesStatus;
+    });
+
+    currentPage = 1;
+    renderTable();
+  }
+
+  function openModal(entry?: any) {
+    if (modalTitle) modalTitle.textContent = entry ? 'Editar Entrada' : 'Nueva Entrada';
+    if (modal) modal.classList.remove('hidden');
+    
+    if (entry) {
+      (document.getElementById('entryNumber') as HTMLInputElement).value = entry.number;
+      (document.getElementById('entryDate') as HTMLInputElement).value = entry.date;
+      (document.getElementById('expedienteNumber') as HTMLInputElement).value = entry.expediente;
+      (document.getElementById('fojas') as HTMLInputElement).value = entry.fojas;
+      (document.getElementById('supplier') as HTMLInputElement).value = entry.supplier;
+      (document.getElementById('cuit') as HTMLInputElement).value = entry.cuit || '';
+      (document.getElementById('description') as HTMLTextAreaElement).value = entry.description;
+      (document.getElementById('amount') as HTMLInputElement).value = entry.amount || '';
+      (document.getElementById('status') as HTMLSelectElement).value = entry.status;
+    } else {
+      form?.reset();
+      const today = new Date().toISOString().split('T')[0];
+      (document.getElementById('entryDate') as HTMLInputElement).value = today;
+    }
+  }
+
+  function closeModal() {
+    if (modal) modal.classList.add('hidden');
+  }
+
+  document.getElementById('newEntryBtn')?.addEventListener('click', () => openModal());
+  document.getElementById('closeModal')?.addEventListener('click', closeModal);
+  document.getElementById('cancelBtn')?.addEventListener('click', closeModal);
+  document.getElementById('clearFiltersBtn')?.addEventListener('click', () => {
+    (document.getElementById('searchInput') as HTMLInputElement).value = '';
+    (document.getElementById('statusFilter') as HTMLSelectElement).value = '';
+    applyFilters();
+  });
+
+  document.getElementById('searchInput')?.addEventListener('input', applyFilters);
+  document.getElementById('statusFilter')?.addEventListener('change', applyFilters);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = {
+      number: (document.getElementById('entryNumber') as HTMLInputElement).value,
+      date: (document.getElementById('entryDate') as HTMLInputElement).value,
+      expediente: (document.getElementById('expedienteNumber') as HTMLInputElement).value,
+      fojas: (document.getElementById('fojas') as HTMLInputElement).value,
+      supplier: (document.getElementById('supplier') as HTMLInputElement).value,
+      cuit: (document.getElementById('cuit') as HTMLInputElement).value,
+      description: (document.getElementById('description') as HTMLTextAreaElement).value,
+      amount: parseFloat((document.getElementById('amount') as HTMLInputElement).value) || 0,
+      status: (document.getElementById('status') as HTMLSelectElement).value
+    };
+    
+    const newEntry = { ...formData, id: Date.now() };
+    entries.unshift(newEntry);
+    filteredEntries = [...entries];
+    renderTable();
+    closeModal();
+    alert('Entrada guardada correctamente');
+  });
+
+  (window as any).editEntry = (id: number) => {
+    const entry = entries.find(e => e.id === id);
+    if (entry) openModal(entry);
+  };
+
+  (window as any).deleteEntry = (id: number) => {
+    if (confirm('¿Está seguro de eliminar esta entrada?')) {
+      entries = entries.filter(e => e.id !== id);
+      filteredEntries = filteredEntries.filter(e => e.id !== id);
+      renderTable();
+    }
+  };
+
+  document.getElementById('prevPage')?.addEventListener('click', () => {
+    if (currentPage > 1) { currentPage--; renderTable(); }
+  });
+
+  document.getElementById('nextPage')?.addEventListener('click', () => {
+    const totalPages = Math.ceil(filteredEntries.length / itemsPerPage);
+    if (currentPage < totalPages) { currentPage++; renderTable(); }
+  });
+</script>

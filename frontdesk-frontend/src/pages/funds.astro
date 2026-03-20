@@ -1,0 +1,617 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro"
+---
+
+<BaseLayout>
+  <section class="funds-page">
+    <header class="page-header">
+      <div>
+        <h1>Gestión de Fondos</h1>
+        <p class="subtitle">Control de presupuestos y saldos por fondo</p>
+      </div>
+      <button class="btn primary" id="addFundBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nuevo Fondo
+      </button>
+    </header>
+
+    <div class="summary-cards">
+      <div class="summary-card total">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="summary-content">
+          <span class="summary-label">Total Disponible</span>
+          <span class="summary-value" id="totalAvailable">$0</span>
+        </div>
+      </div>
+
+      <div class="summary-card allocated">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="3" y1="9" x2="21" y2="9"></line>
+            <line x1="9" y1="21" x2="9" y2="9"></line>
+          </svg>
+        </div>
+        <div class="summary-content">
+          <span class="summary-label">Total Asignado</span>
+          <span class="summary-value" id="totalAllocated">$0</span>
+        </div>
+      </div>
+
+      <div class="summary-card pending">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="summary-content">
+          <span class="summary-label">Pendiente de Pago</span>
+          <span class="summary-value" id="totalPending">$0</span>
+        </div>
+      </div>
+
+      <div class="summary-card executed">
+        <div class="summary-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="summary-content">
+          <span class="summary-label">Total Ejecutado</span>
+          <span class="summary-value" id="totalExecuted">$0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="funds-grid" id="fundsGrid">
+      <div class="fund-card" data-fund="1101">
+        <div class="fund-header">
+          <div class="fund-code">1101</div>
+          <span class="status-badge paid">Activo</span>
+        </div>
+        <h3 class="fund-name">Fondo Permanente</h3>
+        <div class="fund-balance">
+          <span class="balance-label">Saldo Disponible</span>
+          <span class="balance-value" id="balance1101">$0</span>
+        </div>
+        <div class="fund-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-text">0% ejecutado</span>
+        </div>
+        <div class="fund-details">
+          <div class="detail">
+            <span class="detail-label">Presupuesto</span>
+            <span class="detail-value" id="budget1101">$0</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ejecutado</span>
+            <span class="detail-value" id="executed1101">$0</span>
+          </div>
+        </div>
+        <div class="fund-actions">
+          <button class="btn sm secondary" onclick="editFund('1101')">Editar</button>
+          <button class="btn sm secondary" onclick="viewFundDetails('1101')">Ver Detalles</button>
+        </div>
+      </div>
+
+      <div class="fund-card" data-fund="1102">
+        <div class="fund-header">
+          <div class="fund-code">1102</div>
+          <span class="status-badge paid">Activo</span>
+        </div>
+        <h3 class="fund-name">Agua y Saneamiento</h3>
+        <div class="fund-balance">
+          <span class="balance-label">Saldo Disponible</span>
+          <span class="balance-value" id="balance1102">$0</span>
+        </div>
+        <div class="fund-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-text">0% ejecutado</span>
+        </div>
+        <div class="fund-details">
+          <div class="detail">
+            <span class="detail-label">Presupuesto</span>
+            <span class="detail-value" id="budget1102">$0</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ejecutado</span>
+            <span class="detail-value" id="executed1102">$0</span>
+          </div>
+        </div>
+        <div class="fund-actions">
+          <button class="btn sm secondary" onclick="editFund('1102')">Editar</button>
+          <button class="btn sm secondary" onclick="viewFundDetails('1102')">Ver Detalles</button>
+        </div>
+      </div>
+
+      <div class="fund-card" data-fund="1103">
+        <div class="fund-header">
+          <div class="fund-code">1103</div>
+          <span class="status-badge paid">Activo</span>
+        </div>
+        <h3 class="fund-name">Alumbrado Público</h3>
+        <div class="fund-balance">
+          <span class="balance-label">Saldo Disponible</span>
+          <span class="balance-value" id="balance1103">$0</span>
+        </div>
+        <div class="fund-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-text">0% ejecutado</span>
+        </div>
+        <div class="fund-details">
+          <div class="detail">
+            <span class="detail-label">Presupuesto</span>
+            <span class="detail-value" id="budget1103">$0</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ejecutado</span>
+            <span class="detail-value" id="executed1103">$0</span>
+          </div>
+        </div>
+        <div class="fund-actions">
+          <button class="btn sm secondary" onclick="editFund('1103')">Editar</button>
+          <button class="btn sm secondary" onclick="viewFundDetails('1103')">Ver Detalles</button>
+        </div>
+      </div>
+
+      <div class="fund-card" data-fund="1104">
+        <div class="fund-header">
+          <div class="fund-code">1104</div>
+          <span class="status-badge paid">Activo</span>
+        </div>
+        <h3 class="fund-name">Infraestructura Vial</h3>
+        <div class="fund-balance">
+          <span class="balance-label">Saldo Disponible</span>
+          <span class="balance-value" id="balance1104">$0</span>
+        </div>
+        <div class="fund-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-text">0% ejecutado</span>
+        </div>
+        <div class="fund-details">
+          <div class="detail">
+            <span class="detail-label">Presupuesto</span>
+            <span class="detail-value" id="budget1104">$0</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ejecutado</span>
+            <span class="detail-value" id="executed1104">$0</span>
+          </div>
+        </div>
+        <div class="fund-actions">
+          <button class="btn sm secondary" onclick="editFund('1104')">Editar</button>
+          <button class="btn sm secondary" onclick="viewFundDetails('1104')">Ver Detalles</button>
+        </div>
+      </div>
+
+      <div class="fund-card" data-fund="1105">
+        <div class="fund-header">
+          <div class="fund-code">1105</div>
+          <span class="status-badge paid">Activo</span>
+        </div>
+        <h3 class="fund-name">Desagües</h3>
+        <div class="fund-balance">
+          <span class="balance-label">Saldo Disponible</span>
+          <span class="balance-value" id="balance1105">$0</span>
+        </div>
+        <div class="fund-progress">
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <span class="progress-text">0% ejecutado</span>
+        </div>
+        <div class="fund-details">
+          <div class="detail">
+            <span class="detail-label">Presupuesto</span>
+            <span class="detail-value" id="budget1105">$0</span>
+          </div>
+          <div class="detail">
+            <span class="detail-label">Ejecutado</span>
+            <span class="detail-value" id="executed1105">$0</span>
+          </div>
+        </div>
+        <div class="fund-actions">
+          <button class="btn sm secondary" onclick="editFund('1105')">Editar</button>
+          <button class="btn sm secondary" onclick="viewFundDetails('1105')">Ver Detalles</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="fundModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Editar Fondo</h3>
+        <button class="close-btn" id="closeModal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="fundForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fundCode">Código</label>
+            <input type="text" id="fundCode" required readonly>
+          </div>
+          <div class="form-group">
+            <label for="fundName">Nombre del Fondo</label>
+            <input type="text" id="fundName" required>
+          </div>
+          <div class="form-group">
+            <label for="budget">Presupuesto Asignado</label>
+            <input type="number" id="budget" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="executed">Monto Ejecutado</label>
+            <input type="number" id="executed" step="0.01" min="0">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn secondary" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="btn primary">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</BaseLayout>
+
+<style lang="stylus">
+.funds-page
+  padding 2rem
+  height 100%
+  overflow-y auto
+
+.page-header
+  display flex
+  justify-content space-between
+  align-items flex-start
+  margin-bottom 1.5rem
+
+  h1
+    margin-bottom 0.25rem
+
+  .subtitle
+    color var(--text-secondary)
+    font-size 0.9rem
+
+.summary-cards
+  display grid
+  grid-template-columns repeat(4, 1fr)
+  gap 1rem
+  margin-bottom 2rem
+
+  @media (max-width: 1024px)
+    grid-template-columns repeat(2, 1fr)
+
+  @media (max-width: 640px)
+    grid-template-columns 1fr
+
+.summary-card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  padding 1.25rem
+  display flex
+  align-items center
+  gap 1rem
+
+.summary-icon
+  width 48px
+  height 48px
+  border-radius 12px
+  display flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+
+  svg
+    width 24px
+    height 24px
+
+.summary-content
+  display flex
+  flex-direction column
+
+.summary-label
+  font-size 0.75rem
+  color var(--text-secondary)
+  text-transform uppercase
+  letter-spacing 0.5px
+
+.summary-value
+  font-size 1.5rem
+  font-weight 700
+
+.total .summary-icon
+  background rgba(88, 166, 255, 0.15)
+  color var(--info-color)
+.total .summary-value
+  color var(--info-color
+
+.allocated .summary-icon
+  background rgba(247, 129, 102, 0.15)
+  color var(--accent-primary)
+.allocated .summary-value
+  color var(--accent-primary)
+
+.pending .summary-icon
+  background rgba(210, 153, 34, 0.15)
+  color var(--warning-color)
+.pending .summary-value
+  color var(--warning-color)
+
+.executed .summary-icon
+  background rgba(63, 185, 80, 0.15)
+  color var(--success-color)
+.executed .summary-value
+  color var(--success-color)
+
+.funds-grid
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(320px, 1fr))
+  gap 1.5rem
+
+.fund-card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  padding 1.5rem
+  transition all 0.2s ease
+
+  &:hover
+    border-color var(--accent-primary)
+    transform translateY(-2px)
+
+.fund-header
+  display flex
+  justify-content space-between
+  align-items center
+  margin-bottom 0.75rem
+
+.fund-code
+  background var(--bg-hover)
+  color var(--text-secondary)
+  padding 0.25rem 0.625rem
+  border-radius 6px
+  font-size 0.75rem
+  font-weight 600
+
+.fund-name
+  font-size 1.1rem
+  font-weight 600
+  margin-bottom 1rem
+  color var(--text-primary)
+
+.fund-balance
+  display flex
+  flex-direction column
+  gap 0.25rem
+  margin-bottom 1rem
+
+.balance-label
+  font-size 0.75rem
+  color var(--text-secondary)
+
+.balance-value
+  font-size 1.5rem
+  font-weight 700
+  color var(--success-color)
+
+.fund-progress
+  margin-bottom 1rem
+
+.progress-bar
+  height 6px
+  background var(--bg-hover)
+  border-radius 3px
+  overflow hidden
+  margin-bottom 0.5rem
+
+.progress-fill
+  height 100%
+  background var(--accent-primary)
+  border-radius 3px
+  transition width 0.3s ease
+
+.progress-text
+  font-size 0.75rem
+  color var(--text-secondary)
+
+.fund-details
+  display flex
+  gap 1rem
+  padding-top 1rem
+  border-top 1px solid var(--border-color)
+  margin-bottom 1rem
+
+.detail
+  flex 1
+  display flex
+  flex-direction column
+  gap 0.125rem
+
+.detail-label
+  font-size 0.7rem
+  color var(--text-muted)
+  text-transform uppercase
+
+.detail-value
+  font-size 0.9rem
+  font-weight 500
+  color var(--text-primary)
+
+.fund-actions
+  display flex
+  gap 0.5rem
+
+.form-grid
+  display grid
+  grid-template-columns repeat(2, 1fr)
+  gap 1rem
+
+.form-group
+  label
+    display block
+    font-size 0.8rem
+    font-weight 500
+    color var(--text-secondary)
+    margin-bottom 0.5rem
+
+  input
+    width 100%
+    padding 0.75rem
+    font-size 0.9rem
+
+  input[readonly]
+    background var(--bg-hover)
+    color var(--text-muted)
+
+.form-actions
+  display flex
+  justify-content flex-end
+  gap 0.75rem
+  margin-top 1.5rem
+  padding-top 1.5rem
+  border-top 1px solid var(--border-color)
+
+.modal-header
+  display flex
+  justify-content space-between
+  align-items center
+  margin-bottom 1.5rem
+
+  h3
+    font-size 1.1rem
+    font-weight 600
+
+.close-btn
+  background none
+  border none
+  padding 0.5rem
+  cursor pointer
+  color var(--text-secondary)
+  border-radius 6px
+
+  &:hover
+    background var(--bg-hover)
+    color var(--text-primary)
+</style>
+
+<script>
+  let funds: Record<string, any> = {
+    '1101': { code: '1101', name: 'Fondo Permanente', budget: 0, executed: 0 },
+    '1102': { code: '1102', name: 'Agua y Saneamiento', budget: 0, executed: 0 },
+    '1103': { code: '1103', name: 'Alumbrado Público', budget: 0, executed: 0 },
+    '1104': { code: '1104', name: 'Infraestructura Vial', budget: 0, executed: 0 },
+    '1105': { code: '1105', name: 'Desagües', budget: 0, executed: 0 }
+  };
+
+  const modal = document.getElementById('fundModal');
+  const form = document.getElementById('fundForm') as HTMLFormElement;
+
+  function formatCurrency(amount: number) {
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(amount);
+  }
+
+  function updateSummary() {
+    let totalBudget = 0;
+    let totalExecuted = 0;
+
+    Object.values(funds).forEach(fund => {
+      totalBudget += fund.budget;
+      totalExecuted += fund.executed;
+    });
+
+    const totalAvailable = totalBudget - totalExecuted;
+    const totalPending = totalExecuted;
+
+    const el = (id: string) => document.getElementById(id);
+    if (el('totalAvailable')) el('totalAvailable')!.textContent = formatCurrency(totalAvailable);
+    if (el('totalAllocated')) el('totalAllocated')!.textContent = formatCurrency(totalBudget);
+    if (el('totalPending')) el('totalPending')!.textContent = formatCurrency(totalPending);
+    if (el('totalExecuted')) el('totalExecuted')!.textContent = formatCurrency(totalExecuted);
+  }
+
+  function updateFundCard(code: string) {
+    const fund = funds[code];
+    if (!fund) return;
+
+    const balance = fund.budget - fund.executed;
+    const percentage = fund.budget > 0 ? (fund.executed / fund.budget) * 100 : 0;
+
+    const el = (id: string) => document.getElementById(id.replace('1101', code));
+    if (el(`balance${code}`)) el(`balance${code}`)!.textContent = formatCurrency(balance);
+    if (el(`budget${code}`)) el(`budget${code}`)!.textContent = formatCurrency(fund.budget);
+    if (el(`executed${code}`)) el(`executed${code}`)!.textContent = formatCurrency(fund.executed);
+
+    const card = document.querySelector(`[data-fund="${code}"]`);
+    if (card) {
+      const progressFill = card.querySelector('.progress-fill');
+      const progressText = card.querySelector('.progress-text');
+      if (progressFill) (progressFill as HTMLElement).style.width = `${percentage}%`;
+      if (progressText) progressText.textContent = `${percentage.toFixed(1)}% ejecutado`;
+    }
+  }
+
+  function openModal(code?: string) {
+    if (modal) modal.classList.remove('hidden');
+    
+    if (code && funds[code]) {
+      (document.getElementById('fundCode') as HTMLInputElement).value = funds[code].code;
+      (document.getElementById('fundName') as HTMLInputElement).value = funds[code].name;
+      (document.getElementById('budget') as HTMLInputElement).value = funds[code].budget.toString();
+      (document.getElementById('executed') as HTMLInputElement).value = funds[code].executed.toString();
+    }
+  }
+
+  function closeModal() {
+    if (modal) modal.classList.add('hidden');
+  }
+
+  document.getElementById('addFundBtn')?.addEventListener('click', () => openModal());
+  document.getElementById('closeModal')?.addEventListener('click', closeModal);
+  document.getElementById('cancelBtn')?.addEventListener('click', closeModal);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = (document.getElementById('fundCode') as HTMLInputElement).value;
+    
+    funds[code] = {
+      code,
+      name: (document.getElementById('fundName') as HTMLInputElement).value,
+      budget: parseFloat((document.getElementById('budget') as HTMLInputElement).value) || 0,
+      executed: parseFloat((document.getElementById('executed') as HTMLInputElement).value) || 0
+    };
+
+    updateFundCard(code);
+    updateSummary();
+    closeModal();
+    alert('Fondo actualizado correctamente');
+  });
+
+  (window as any).editFund = (code: string) => openModal(code);
+  (window as any).viewFundDetails = (code: string) => {
+    alert(`Ver detalles del fondo ${code}: ${funds[code]?.name}`);
+  };
+
+  updateSummary();
+</script>

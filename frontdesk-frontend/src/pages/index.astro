@@ -1,117 +1,518 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 ---
+
 <BaseLayout>
-<section id="dashboard" class="view">
+  <section class="dashboard">
+    <header class="dashboard-header">
+      <div>
+        <h1>Panel de Control</h1>
+        <p class="subtitle">Secretaría de Desarrollo Urbano - Habilitación C</p>
+      </div>
+      <div class="header-actions">
+        <span class="current-date" id="currentDate"></span>
+      </div>
+    </header>
 
-  <h1>Resumen General</h1>
+    <div class="dashboard-grid">
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon entries">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value" id="totalExpedientes">0</span>
+            <span class="stat-label">Expedientes</span>
+          </div>
+        </div>
 
-<div class="view-container">
-  <div class="bank-resume">
-    <h2>Estado de cuentas</h2>
-    <div class="bank-accounts">
-      <div class="bank-account">
-        <h3>Fondo Permanente</h3>
-        <span class="number" id="total-amount">$0</span>
+        <div class="stat-card">
+          <div class="stat-icon bills">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value" id="totalFacturas">0</span>
+            <span class="stat-label">Facturas</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon pending">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value" id="pendingBills">0</span>
+            <span class="stat-label">Pendientes</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon approved">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div class="stat-content">
+            <span class="stat-value" id="approvedBills">0</span>
+            <span class="stat-label">Aprobadas</span>
+          </div>
+        </div>
       </div>
-      <div class="bank-account">
-      <h3>Agua y Saneamiento</h3>
-       <span class="number" id="total-amount">$0</span>
+
+      <div class="main-row">
+        <div class="card funds-card">
+          <div class="card-header">
+            <h2>Estado de Fondos</h2>
+            <a href="/funds" class="view-all">Ver todos</a>
+          </div>
+          <div class="funds-list">
+            <div class="fund-item">
+              <div class="fund-info">
+                <span class="fund-name">Fondo Permanente</span>
+                <span class="fund-code">1101</span>
+              </div>
+              <div class="fund-balance">
+                <span class="balance-amount">$0</span>
+                <span class="balance-status positive">Disponible</span>
+              </div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-info">
+                <span class="fund-name">Agua y Saneamiento</span>
+                <span class="fund-code">1102</span>
+              </div>
+              <div class="fund-balance">
+                <span class="balance-amount">$0</span>
+                <span class="balance-status positive">Disponible</span>
+              </div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-info">
+                <span class="fund-name">Alumbrado Público</span>
+                <span class="fund-code">1103</span>
+              </div>
+              <div class="fund-balance">
+                <span class="balance-amount">$0</span>
+                <span class="balance-status positive">Disponible</span>
+              </div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-info">
+                <span class="fund-name">Infraestructura Vial</span>
+                <span class="fund-code">1104</span>
+              </div>
+              <div class="fund-balance">
+                <span class="balance-amount">$0</span>
+                <span class="balance-status positive">Disponible</span>
+              </div>
+            </div>
+            <div class="fund-item">
+              <div class="fund-info">
+                <span class="fund-name">Desagües</span>
+                <span class="fund-code">1105</span>
+              </div>
+              <div class="fund-balance">
+                <span class="balance-amount">$0</span>
+                <span class="balance-status positive">Disponible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card recent-activity">
+          <div class="card-header">
+            <h2>Actividad Reciente</h2>
+            <a href="/invoices" class="view-all">Ver todas</a>
+          </div>
+          <div class="activity-list" id="recentActivity">
+            <div class="empty-state">
+              <p>No hay actividad reciente</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="bank-account">
-       <h3>Alumbrado Público</h3>
-       <span class="number" id="total-amount">$0</span>
+
+      <div class="quick-actions">
+        <h2>Acciones Rápidas</h2>
+        <div class="actions-grid">
+          <a href="/entries" class="action-card">
+            <div class="action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="12" y1="18" x2="12" y2="12"></line>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <span class="action-label">Nueva Entrada</span>
+          </a>
+          <a href="/loadbill" class="action-card">
+            <div class="action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+            </div>
+            <span class="action-label">Cargar Factura</span>
+          </a>
+          <a href="/invoices" class="action-card">
+            <div class="action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </div>
+            <span class="action-label">Ver Facturas</span>
+          </a>
+          <a href="/funds" class="action-card">
+            <div class="action-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </div>
+            <span class="action-label">Gestionar Fondos</span>
+          </a>
+        </div>
       </div>
-      <div class="bank-account">
-        <h3>Inf. Vial y Desagües</h3>
-        <span class="number" id="total-amount">$0</span>
-      </div>
-    <div>
-  </div>
-  </div>
-  
-  <div class="recent">
-    <h2>Facturas Recientes</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Prog.</th>
-          <th>Proveedor</th>
-          <th>Monto</th>
-          <th>Fecha</th>
-          <th>Estado</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="recent-tbody">
-       <tr>
-        <td colspan="5" class="no-data">Cargando facturas...</td>
-       </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-</section>
+    </div>
+  </section>
 </BaseLayout>
 
 <style lang="stylus">
+.dashboard
+  padding 2rem
+  height 100%
+  overflow-y auto
 
-.bank-accounts
+.dashboard-header
   display flex
-  flex-direction row
-  justify-content space-evenly
-  row-gap 1.5rem
+  justify-content space-between
+  align-items flex-start
+  margin-bottom 2rem
 
-  .bank-account
-    background transparent
-    padding 1.5rem
-    text-align center
-    
-    h3
-      font-size 0.9rem
-      color var(--text-secondary)
-      margin-bottom 0.5rem
-      text-transform uppercase
-      letter-spacing 0.5px
-    
-    .number
-      display block
-      font-size 2rem
-      font-weight 700
-      color var(--accent-primary)
-      margin-bottom 0.25rem
-    
-    .date
-      font-size 0.8rem
-      color var(--text-secondary)
+  h1
+    margin-bottom 0.25rem
 
-.recent
-  
+  .subtitle
+    color var(--text-secondary)
+    font-size 0.9rem
+
+.current-date
+  color var(--text-secondary)
+  font-size 0.875rem
+  background var(--bg-card)
+  padding 0.5rem 1rem
+  border-radius 6px
+  border 1px solid var(--border-color)
+
+.dashboard-grid
+  display flex
+  flex-direction column
+  gap 1.5rem
+
+.stats-row
+  display grid
+  grid-template-columns repeat(4, 1fr)
+  gap 1rem
+
+  @media (max-width: 1024px)
+    grid-template-columns repeat(2, 1fr)
+
+  @media (max-width: 640px)
+    grid-template-columns 1fr
+
+.stat-card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  padding 1.25rem
+  display flex
+  align-items center
+  gap 1rem
+  transition all 0.2s ease
+
+  &:hover
+    border-color var(--accent-primary)
+    transform translateY(-2px)
+
+.stat-icon
+  width 48px
+  height 48px
+  border-radius 12px
+  display flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+
+  svg
+    width 24px
+    height 24px
+
+  &.entries
+    background rgba(88, 166, 255, 0.15)
+    color var(--info-color)
+
+  &.bills
+    background rgba(247, 129, 102, 0.15)
+    color var(--accent-primary)
+
+  &.pending
+    background rgba(210, 153, 34, 0.15)
+    color var(--warning-color)
+
+  &.approved
+    background rgba(63, 185, 80, 0.15)
+    color var(--success-color)
+
+.stat-content
+  display flex
+  flex-direction column
+
+.stat-value
+  font-size 1.75rem
+  font-weight 700
+  color var(--text-primary)
+  line-height 1
+
+.stat-label
+  font-size 0.8rem
+  color var(--text-secondary)
+  margin-top 0.25rem
+
+.main-row
+  display grid
+  grid-template-columns 1fr 1fr
+  gap 1.5rem
+
+  @media (max-width: 1024px)
+    grid-template-columns 1fr
+
+.card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  overflow hidden
+
+.card-header
+  padding 1.25rem 1.5rem
+  border-bottom 1px solid var(--border-color)
+  display flex
+  justify-content space-between
+  align-items center
+
   h2
-    margin-bottom 1rem
-    color var(--text-primary)
+    font-size 1rem
+    font-weight 600
 
-.status
-  padding 0.25rem 0.5rem
-  border-radius 4px
+.view-all
+  color var(--accent-primary)
+  text-decoration none
   font-size 0.8rem
   font-weight 500
-  
-  &.pending
-    background var(--warning-color)
-    color white
-  
-  &.paid
-    background var(--success-color)
-    color white
 
-.btn-sm
-  padding 0.25rem 0.5rem
-  background var(--accent-primary)
-  color white
-  border-radius 4px
-  font-size 0.8rem
-  
   &:hover
-    background var(--accent-hover)
+    text-decoration underline
+
+.funds-list
+  padding 0.5rem
+
+.fund-item
+  display flex
+  justify-content space-between
+  align-items center
+  padding 1rem 1.5rem
+  border-radius 8px
+  transition background 0.2s ease
+
+  &:hover
+    background var(--bg-hover)
+
+.fund-info
+  display flex
+  flex-direction column
+  gap 0.125rem
+
+.fund-name
+  font-weight 500
+  color var(--text-primary)
+
+.fund-code
+  font-size 0.75rem
+  color var(--text-muted)
+
+.fund-balance
+  text-align right
+  display flex
+  flex-direction column
+  gap 0.125rem
+
+.balance-amount
+  font-size 1.1rem
+  font-weight 600
+  color var(--text-primary)
+
+.balance-status
+  font-size 0.7rem
+  text-transform uppercase
+
+  &.positive
+    color var(--success-color)
+
+  &.negative
+    color var(--error-color)
+
+.activity-list
+  padding 0.5rem
+  max-height 320px
+  overflow-y auto
+
+.activity-item
+  display flex
+  gap 1rem
+  padding 1rem 1.5rem
+  border-radius 8px
+  transition background 0.2s ease
+
+  &:hover
+    background var(--bg-hover)
+
+.activity-icon
+  width 36px
+  height 36px
+  border-radius 8px
+  display flex
+  align-items center
+  justify-content center
+  flex-shrink 0
+
+  svg
+    width 18px
+    height 18px
+
+  &.entry
+    background rgba(88, 166, 255, 0.15)
+    color var(--info-color)
+
+  &.bill
+    background rgba(247, 129, 102, 0.15)
+    color var(--accent-primary)
+
+  &.approved
+    background rgba(63, 185, 80, 0.15)
+    color var(--success-color)
+
+.activity-content
+  flex 1
+  min-width 0
+
+.activity-title
+  font-weight 500
+  color var(--text-primary)
+  margin-bottom 0.125rem
+
+.activity-meta
+  font-size 0.8rem
+  color var(--text-secondary)
+
+.quick-actions
+  h2
+    font-size 1rem
+    font-weight 600
+    margin-bottom 1rem
+
+.actions-grid
+  display grid
+  grid-template-columns repeat(4, 1fr)
+  gap 1rem
+
+  @media (max-width: 768px)
+    grid-template-columns repeat(2, 1fr)
+
+  @media (max-width: 480px)
+    grid-template-columns 1fr
+
+.action-card
+  background var(--bg-card)
+  border 1px solid var(--border-color)
+  border-radius 12px
+  padding 1.5rem
+  display flex
+  flex-direction column
+  align-items center
+  gap 0.75rem
+  text-decoration none
+  transition all 0.2s ease
+
+  &:hover
+    border-color var(--accent-primary)
+    transform translateY(-2px)
+
+    .action-icon
+      background var(--accent-primary)
+      color white
+
+.action-icon
+  width 48px
+  height 48px
+  background var(--bg-hover)
+  border-radius 12px
+  display flex
+  align-items center
+  justify-content center
+  transition all 0.2s ease
+
+  svg
+    width 24px
+    height 24px
+
+.action-label
+  font-size 0.875rem
+  font-weight 500
+  color var(--text-primary)
+
+.empty-state
+  text-align center
+  padding 3rem 1rem
+  color var(--text-secondary)
 </style>
+
+<script>
+  function formatDate() {
+    const options: Intl.DateTimeFormatOptions = { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    };
+    return new Date().toLocaleDateString('es-AR', options);
+  }
+
+  function formatCurrency(amount: number) {
+    return new Intl.NumberFormat('es-AR', { 
+      style: 'currency', 
+      currency: 'ARS',
+      minimumFractionDigits: 2 
+    }).format(amount);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateElement = document.getElementById('currentDate');
+    if (dateElement) {
+      dateElement.textContent = formatDate();
+    }
+  });
+</script>

@@ -1,548 +1,543 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 ---
+
 <BaseLayout>
-<section id="invoices" class="view">
-
-  <h1>Listado de Facturas</h1>
-
-
-<div class="view-container">  
-  <div class="toolbar">
-    <div class="left">
-      <input type="text" id="search-input" placeholder="🔍 Buscar por...">
-      <select id="status-filter">
-        <option value="">Todos los estados</option>
-        <option value="Pendiente">Pendientes</option>
-        <option value="Pagada">Pagadas</option>
-        <option value="Vencida">Vencidas</option>
-      </select>
-      <select id="category-filter">
-        <option value="">Todas las categorías</option>
-        <option value="consumer goods">Consumo</option>
-        <option value="services">Servicio</option>
-        <option value="capital goods">Capital</option>
-      </select>
-    </div>
-    <div class="right">
-      <button class="secondary" id="clear-filters-btn">🗑️ Limpiar Filtros</button>
-      <button class="primary" id="export-btn">📤 Exportar</button>
-    </div>
-  </div>
-  
-  <!-- Tabla de facturas -->
-  <div class="table-container">
-    <table id="invoices-table">
-      <thead>
-        <tr>
-          <th>Número</th>
-          <th>Proveedor</th>
-          <th>Fecha Emisión</th>
-          <th>Fecha Vencimiento</th>
-          <th>Monto</th>
-          <th>Estado</th>
-          <th>Categoría</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="invoices-tbody">
-        <!-- Las facturas se cargarán dinámicamente aquí -->
-      </tbody>
-    </table>
-  </div>
-  
-  <!-- Paginación -->
-  <div class="pagination">
-    <button id="prev-page" disabled>← Anterior</button>
-    <span id="page-info">Página 1 de 1</span>
-    <button id="next-page" disabled>Siguiente →</button>
-  </div>
-  
-  <!-- Modal para ver detalles de factura -->
-  <div id="invoice-modal" class="modal" style="display: none;">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>📄 Detalles de la Factura</h3>
-        <button class="close-btn" id="close-modal">✕</button>
+  <section class="invoices-page">
+    <header class="page-header">
+      <div>
+        <h1>Listado de Facturas</h1>
+        <p class="subtitle">Control y seguimiento de facturas registradas</p>
       </div>
-      <div class="modal-body" id="modal-body">
-        <!-- Contenido del modal se carga dinámicamente -->
+      <a href="/loadbill" class="btn primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Nueva Factura
+      </a>
+    </header>
+
+    <div class="toolbar">
+      <div class="left">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Buscar por número, proveedor...">
+        </div>
+        <select id="statusFilter">
+          <option value="">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="aprobada">Aprobada</option>
+          <option value="pagada">Pagada</option>
+          <option value="rechazada">Rechazada</option>
+        </select>
+        <select id="fundFilter">
+          <option value="">Todos los fondos</option>
+          <option value="1101">Fondo Permanente</option>
+          <option value="1102">Agua y Saneamiento</option>
+          <option value="1103">Alumbrado Público</option>
+          <option value="1104">Infraestructura Vial</option>
+          <option value="1105">Desagües</option>
+        </select>
+      </div>
+      <div class="right">
+        <button class="btn secondary" id="clearFiltersBtn">Limpiar</button>
+        <button class="btn secondary" id="exportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Exportar
+        </button>
       </div>
     </div>
-  </div>
-</section>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Nro. Factura</th>
+            <th>Fecha</th>
+            <th>Proveedor</th>
+            <th>Clasificación</th>
+            <th>Fondo</th>
+            <th>Monto</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="invoicesTableBody">
+          <tr class="empty-row">
+            <td colspan="9">
+              <div class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <p>No hay facturas registradas</p>
+                <span>Haga clic en "Nueva Factura" para comenzar</span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <div class="summary">
+        <span id="totalRecords">0 registros</span>
+        <span class="divider">|</span>
+        <span id="totalAmount">Total: $0</span>
+      </div>
+      <div class="pagination">
+        <button id="prevPage" disabled>Anterior</button>
+        <span id="pageInfo">Página 1 de 1</span>
+        <button id="nextPage" disabled>Siguiente</button>
+      </div>
+    </div>
+
+    <div id="invoiceModal" class="modal hidden">
+      <div class="modal-content modal-lg">
+        <div class="modal-header">
+          <h3>Detalle de Factura</h3>
+          <button class="close-btn" id="closeModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer">
+          <button class="btn secondary" id="closeModalBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
+<style lang="stylus">
+.invoices-page
+  padding 2rem
+  height 100%
+  display flex
+  flex-direction column
+  overflow hidden
+
+.page-header
+  display flex
+  justify-content space-between
+  align-items flex-start
+  margin-bottom 1.5rem
+  flex-shrink 0
+
+  h1
+    margin-bottom 0.25rem
+
+  .subtitle
+    color var(--text-secondary)
+    font-size 0.9rem
+
+.toolbar
+  display flex
+  justify-content space-between
+  align-items center
+  gap 1rem
+  margin-bottom 1.5rem
+  padding 1rem 1.25rem
+  background var(--bg-card)
+  border-radius 10px
+  border 1px solid var(--border-color)
+  flex-shrink 0
+
+  .left, .right
+    display flex
+    gap 0.75rem
+    flex-wrap wrap
+
+.search-box
+  display flex
+  align-items center
+  gap 0.5rem
+  padding 0 0.75rem
+  background var(--bg-input)
+  border 1px solid var(--border-color)
+  border-radius 6px
+  min-width 280px
+
+  svg
+    color var(--text-muted)
+    flex-shrink 0
+
+  input
+    border none
+    background transparent
+    padding 0.625rem 0
+    flex 1
+
+    &:focus
+      outline none
+      box-shadow none
+
+.table-container
+  flex 1
+  overflow auto
+  background var(--bg-card)
+  border-radius 12px
+  border 1px solid var(--border-color)
+
+  table
+    border-radius 0
+
+    th
+      font-size 0.75rem
+      position sticky
+      top 0
+      z-index 1
+
+    td
+      font-size 0.875rem
+
+.empty-state
+  padding 3rem
+  text-align center
+  color var(--text-secondary)
+
+  svg
+    opacity 0.4
+    margin-bottom 1rem
+
+  p
+    font-size 1rem
+    margin-bottom 0.5rem
+
+  span
+    font-size 0.85rem
+    color var(--text-muted)
+
+.table-footer
+  display flex
+  justify-content space-between
+  align-items center
+  padding 1rem 0
+  flex-shrink 0
+
+.summary
+  font-size 0.875rem
+  color var(--text-secondary)
+
+  .divider
+    margin 0 0.5rem
+    opacity 0.5
+
+.pagination
+  display flex
+  align-items center
+  gap 0.75rem
+
+  button
+    padding 0.5rem 1rem
+    font-size 0.875rem
+
+    &:disabled
+      opacity 0.5
+      cursor not-allowed
+
+#pageInfo
+  font-size 0.875rem
+  color var(--text-secondary)
+
+.modal-content.modal-lg
+  max-width 700px
+
+.modal-body
+  display grid
+  grid-template-columns repeat(2, 1fr)
+  gap 1rem
+
+  .detail-item
+    display flex
+    flex-direction column
+    gap 0.25rem
+
+    &.full
+      grid-column 1 / -1
+
+    .label
+      font-size 0.75rem
+      color var(--text-muted)
+      text-transform uppercase
+
+    .value
+      font-size 0.9rem
+      color var(--text-primary)
+
+      &.amount
+        font-weight 600
+        font-size 1.1rem
+        color var(--success-color)
+
+.modal-footer
+  display flex
+  justify-content flex-end
+  padding-top 1rem
+  margin-top 1rem
+  border-top 1px solid var(--border-color)
+
+.close-btn
+  background none
+  border none
+  padding 0.5rem
+  cursor pointer
+  color var(--text-secondary)
+  border-radius 6px
+
+  &:hover
+    background var(--bg-hover)
+    color var(--text-primary)
+
+.action-buttons
+  display flex
+  gap 0.5rem
+</style>
+
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-  let invoicesData = [];
-  let filteredInvoices = [];
+  let invoices: any[] = [];
+  let filteredInvoices: any[] = [];
   let currentPage = 1;
-  const itemsPerPage = 10;
+  const itemsPerPage = 15;
 
-  async function fetchInvoices() {
-    try {
-      const response = await fetch('http://localhost:5000/api/bills');
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      const data = await response.json();
-      invoicesData = data.bills.map(bill => ({...bill, supplier: bill.supplier_name})); // Adaptar el nombre del proveedor
-      filteredInvoices = [...invoicesData];
-      renderTable();
-    } catch (error) {
-      console.error("Error fetching invoices:", error);
-      const invoicesTbody = document.getElementById('invoices-tbody');
-      invoicesTbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: red;">Error al cargar las facturas.</td></tr>`;
-    }
+  const statusMap: Record<string, { label: string; class: string }> = {
+    'pendiente': { label: 'Pendiente', class: 'pending' },
+    'aprobada': { label: 'Aprobada', class: 'paid' },
+    'pagada': { label: 'Pagada', class: 'paid' },
+    'rechazada': { label: 'Rechazada', class: 'overdue' }
+  };
+
+  const fundMap: Record<string, string> = {
+    '1101': 'Fondo Permanente',
+    '1102': 'Agua y Saneamiento',
+    '1103': 'Alumbrado Público',
+    '1104': 'Infraestructura Vial',
+    '1105': 'Desagües'
+  };
+
+  function formatDate(dateStr: string) {
+    return new Date(dateStr).toLocaleDateString('es-AR');
   }
 
-  const searchInput = document.getElementById('search-input');
-  const statusFilter = document.getElementById('status-filter');
-  const categoryFilter = document.getElementById('category-filter');
-  const clearFiltersBtn = document.getElementById('clear-filters-btn');
-  const exportBtn = document.getElementById('export-btn');
-  const invoicesTbody = document.getElementById('invoices-tbody');
-  const prevPageBtn = document.getElementById('prev-page');
-  const nextPageBtn = document.getElementById('next-page');
-  const pageInfo = document.getElementById('page-info');
-  const invoiceModal = document.getElementById('invoice-modal');
-  const closeModalBtn = document.getElementById('close-modal');
-  const modalBody = document.getElementById('modal-body');
-
-  function formatCurrency(amount) {
-    return new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(amount);
+  function formatCurrency(amount: number) {
+    return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(amount);
   }
 
-  function formatDate(dateString) {
-    return new Date(dateString).toLocaleDateString('es-CL');
-  }
-
-  function createStatusBadge(status) {
-    const statusClass = `status-${status.toLowerCase()}`;
-    return `<span class=\"status-badge ${statusClass}\">${status}</span>`;
+  function getStatusBadge(status: string) {
+    const info = statusMap[status] || { label: status, class: '' };
+    return `<span class="status-badge ${info.class}">${info.label}</span>`;
   }
 
   function renderTable() {
+    const tbody = document.getElementById('invoicesTableBody');
+    if (!tbody) return;
+
     const startIndex = (currentPage - 1) * itemsPerPage;
     const endIndex = startIndex + itemsPerPage;
     const pageInvoices = filteredInvoices.slice(startIndex, endIndex);
 
-    invoicesTbody.innerHTML = '';
-
     if (pageInvoices.length === 0) {
-      invoicesTbody.innerHTML = `\n        <tr>\n          <td colspan=\"8\" style=\"text-align: center; padding: 40px; color: #7f8c8d;\">\n            📋 No se encontraron facturas que coincidan con los filtros aplicados\n          </td>\n        </tr>\n      `;
-      return;
+      tbody.innerHTML = `
+        <tr class="empty-row">
+          <td colspan="9">
+            <div class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <p>No hay facturas registradas</p>
+              <span>Haga clic en "Nueva Factura" para comenzar</span>
+            </div>
+          </td>
+        </tr>`;
+    } else {
+      tbody.innerHTML = pageInvoices.map(inv => `
+        <tr>
+          <td><strong>${inv.invoiceType || 'A'}</strong></td>
+          <td>${inv.invoiceNumber}</td>
+          <td>${formatDate(inv.invoiceDate)}</td>
+          <td>${inv.supplier}</td>
+          <td>${inv.classification}</td>
+          <td>${fundMap[inv.fundCode] || inv.fundCode}</td>
+          <td><strong>${formatCurrency(inv.totalAmount)}</strong></td>
+          <td>${getStatusBadge(inv.status)}</td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn sm secondary" onclick="viewInvoice(${inv.id})">Ver</button>
+              <button class="btn sm secondary" onclick="editInvoice(${inv.id})">Editar</button>
+              <button class="btn sm danger" onclick="deleteInvoice(${inv.id})">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
     }
 
-    pageInvoices.forEach(invoice => {
-      const row = document.createElement('tr');
-      row.innerHTML = `
-        <td>${invoice.invoice_number}</td>
-        <td>${invoice.supplier}</td>
-        <td>${formatDate(invoice.invoice_date)}</td>
-        <td>${invoice.due_date ? formatDate(invoice.due_date) : ''}</td>
-        <td>${invoice.amount ? formatCurrency(invoice.amount) : ''}</td>
-        <td>${createStatusBadge(invoice.status || 'Pendiente')}</td>
-        <td>${invoice.classification}</td>
-        <td>
-          <button class=\"action-btn btn-view\" onclick=\"viewInvoice(${invoice.id})\">👁️ Ver</button>
-          <button class=\"action-btn btn-edit\" onclick=\"editInvoice(${invoice.id})\">✏️ Editar</button>
-          <button class=\"action-btn btn-delete\" onclick=\"deleteInvoice(${invoice.id})\">🗑️ Eliminar</button>
-        </td>
-      `;
-      invoicesTbody.appendChild(row);
-    });
-
+    updateSummary();
     updatePagination();
+  }
+
+  function updateSummary() {
+    const total = filteredInvoices.reduce((sum, inv) => sum + (inv.totalAmount || 0), 0);
+    const el = (id: string) => document.getElementById(id);
+    if (el('totalRecords')) el('totalRecords')!.textContent = `${filteredInvoices.length} registros`;
+    if (el('totalAmount')) el('totalAmount')!.textContent = `Total: ${formatCurrency(total)}`;
   }
 
   function updatePagination() {
     const totalPages = Math.ceil(filteredInvoices.length / itemsPerPage);
+    const prevBtn = document.getElementById('prevPage') as HTMLButtonElement;
+    const nextBtn = document.getElementById('nextPage') as HTMLButtonElement;
+    const pageInfo = document.getElementById('pageInfo');
 
-    prevPageBtn.disabled = currentPage === 1;
-    nextPageBtn.disabled = currentPage === totalPages || totalPages === 0;
-
-    pageInfo.textContent = totalPages > 0 ? `Página ${currentPage} de ${totalPages}` : 'Sin resultados';
+    if (prevBtn) prevBtn.disabled = currentPage === 1;
+    if (nextBtn) nextBtn.disabled = currentPage === totalPages || totalPages === 0;
+    if (pageInfo) pageInfo.textContent = `Página ${currentPage} de ${totalPages || 1}`;
   }
 
   function applyFilters() {
-    const searchTerm = searchInput.value.toLowerCase();
-    const statusValue = statusFilter.value;
-    const categoryValue = categoryFilter.value;
+    const searchTerm = (document.getElementById('searchInput') as HTMLInputElement).value.toLowerCase();
+    const statusValue = (document.getElementById('statusFilter') as HTMLSelectElement).value;
+    const fundValue = (document.getElementById('fundFilter') as HTMLSelectElement).value;
 
-    filteredInvoices = invoicesData.filter(invoice => {
+    filteredInvoices = invoices.filter(inv => {
       const matchesSearch = !searchTerm || 
-        invoice.invoice_number.toLowerCase().includes(searchTerm) ||
-        invoice.supplier.toLowerCase().includes(searchTerm) ||
-        (invoice.amount && invoice.amount.toString().includes(searchTerm));
-
-      const matchesStatus = !statusValue || invoice.status === statusValue;
-      const matchesCategory = !categoryValue || invoice.classification === categoryValue;
-
-      return matchesSearch && matchesStatus && matchesCategory;
+        inv.invoiceNumber?.toLowerCase().includes(searchTerm) ||
+        inv.supplier?.toLowerCase().includes(searchTerm);
+      const matchesStatus = !statusValue || inv.status === statusValue;
+      const matchesFund = !fundValue || inv.fundCode === fundValue;
+      return matchesSearch && matchesStatus && matchesFund;
     });
 
     currentPage = 1;
     renderTable();
   }
 
-  searchInput.addEventListener('input', applyFilters);
-  statusFilter.addEventListener('change', applyFilters);
-  categoryFilter.addEventListener('change', applyFilters);
+  function viewInvoice(id: number) {
+    const invoice = invoices.find(inv => inv.id === id);
+    if (!invoice) return;
 
-  clearFiltersBtn.addEventListener('click', function() {
-    searchInput.value = '';
-    statusFilter.value = '';
-    categoryFilter.value = '';
+    const modalBody = document.getElementById('modalBody');
+    if (modalBody) {
+      modalBody.innerHTML = `
+        <div class="detail-item">
+          <span class="label">Tipo</span>
+          <span class="value">${invoice.invoiceType || 'A'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Nro. Factura</span>
+          <span class="value">${invoice.invoiceNumber}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Fecha de Emisión</span>
+          <span class="value">${formatDate(invoice.invoiceDate)}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Fecha de Vencimiento</span>
+          <span class="value">${invoice.dueDate ? formatDate(invoice.dueDate) : '-'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Proveedor</span>
+          <span class="value">${invoice.supplier}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">CUIT</span>
+          <span class="value">${invoice.cuit || '-'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Clasificación</span>
+          <span class="value">${invoice.classification}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Fondo</span>
+          <span class="value">${fundMap[invoice.fundCode] || invoice.fundCode}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Expediente</span>
+          <span class="value">${invoice.expediente || '-'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Estado</span>
+          <span class="value">${getStatusBadge(invoice.status)}</span>
+        </div>
+        <div class="detail-item full">
+          <span class="label">Descripción</span>
+          <span class="value">${invoice.description || '-'}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Monto Neto</span>
+          <span class="value">${formatCurrency(invoice.netAmount || 0)}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Impuesto</span>
+          <span class="value">${formatCurrency(invoice.taxAmount || 0)}</span>
+        </div>
+        <div class="detail-item">
+          <span class="label">Total</span>
+          <span class="value amount">${formatCurrency(invoice.totalAmount || 0)}</span>
+        </div>
+      `;
+    }
+    
+    document.getElementById('invoiceModal')?.classList.remove('hidden');
+  }
+
+  function editInvoice(id: number) {
+    alert(`Editar factura ID: ${id}`);
+  }
+
+  function deleteInvoice(id: number) {
+    if (confirm('¿Está seguro de eliminar esta factura?')) {
+      invoices = invoices.filter(inv => inv.id !== id);
+      filteredInvoices = filteredInvoices.filter(inv => inv.id !== id);
+      renderTable();
+    }
+  }
+
+  document.getElementById('searchInput')?.addEventListener('input', applyFilters);
+  document.getElementById('statusFilter')?.addEventListener('change', applyFilters);
+  document.getElementById('fundFilter')?.addEventListener('change', applyFilters);
+
+  document.getElementById('clearFiltersBtn')?.addEventListener('click', () => {
+    (document.getElementById('searchInput') as HTMLInputElement).value = '';
+    (document.getElementById('statusFilter') as HTMLSelectElement).value = '';
+    (document.getElementById('fundFilter') as HTMLSelectElement).value = '';
     applyFilters();
   });
 
-  prevPageBtn.addEventListener('click', function() {
-    if (currentPage > 1) {
-      currentPage--;
-      renderTable();
-    }
-  });
-
-  nextPageBtn.addEventListener('click', function() {
-    const totalPages = Math.ceil(filteredInvoices.length / itemsPerPage);
-    if (currentPage < totalPages) {
-      currentPage++;
-      renderTable();
-    }
-  });
-
-  exportBtn.addEventListener('click', function() {
+  document.getElementById('exportBtn')?.addEventListener('click', () => {
     alert('Funcionalidad de exportación en desarrollo');
   });
 
-  closeModalBtn.addEventListener('click', function() {
-    invoiceModal.style.display = 'none';
+  document.getElementById('closeModal')?.addEventListener('click', () => {
+    document.getElementById('invoiceModal')?.classList.add('hidden');
   });
 
-  invoiceModal.addEventListener('click', function(e) {
-    if (e.target === invoiceModal) {
-      invoiceModal.style.display = 'none';
-    }
+  document.getElementById('closeModalBtn')?.addEventListener('click', () => {
+    document.getElementById('invoiceModal')?.classList.add('hidden');
   });
 
-  window.viewInvoice = function(id) {
-    const invoice = invoicesData.find(inv => inv.id === id);
-    if (invoice) {
-      modalBody.innerHTML = `
-        <div style=\"display: grid; gap: 15px;\">
-          <div><strong>Número:</strong> ${invoice.invoice_number}</div>
-          <div><strong>Proveedor:</strong> ${invoice.supplier}</div>
-          <div><strong>Fecha de Emisión:</strong> ${formatDate(invoice.invoice_date)}</div>
-          <div><strong>Fecha de Vencimiento:</strong> ${invoice.due_date ? formatDate(invoice.due_date) : ''}</div>
-          <div><strong>Monto:</strong> ${invoice.amount ? formatCurrency(invoice.amount) : ''}</div>
-          <div><strong>Estado:</strong> ${createStatusBadge(invoice.status || 'Pendiente')}</div>
-          <div><strong>Categoría:</strong> ${invoice.classification}</div>
-        </div>
-      `;
-      invoiceModal.style.display = 'flex';
-    }
-  };
+  document.getElementById('prevPage')?.addEventListener('click', () => {
+    if (currentPage > 1) { currentPage--; renderTable(); }
+  });
 
-  window.editInvoice = function(id) {
-    alert(`Editar factura ID: ${id} - Funcionalidad en desarrollo`);
-  };
+  document.getElementById('nextPage')?.addEventListener('click', () => {
+    const totalPages = Math.ceil(filteredInvoices.length / itemsPerPage);
+    if (currentPage < totalPages) { currentPage++; renderTable(); }
+  });
 
-  window.deleteInvoice = async function(id) {
-    if (confirm('¿Estás seguro de que deseas eliminar esta factura? Esta acción no se puede deshacer.')) {
-      try {
-        const response = await fetch(`http://localhost:5000/api/bills/${id}`, {
-          method: 'DELETE',
-          headers: {
-            'Content-Type': 'application/json'
-          }
-        });
-
-        const result = await response.json();
-
-        if (response.ok && result.success) {
-          // Eliminar de la lista local y actualizar la vista
-          const index = invoicesData.findIndex(inv => inv.id === id);
-          if (index !== -1) {
-            invoicesData.splice(index, 1);
-            applyFilters();
-          }
-          
-          // Mostrar mensaje de éxito
-          alert('✅ Factura eliminada exitosamente');
-        } else {
-          // Mostrar mensaje de error del servidor
-          alert(`❌ Error: ${result.message || 'No se pudo eliminar la factura'}`);
-        }
-      } catch (error) {
-        console.error('Error al eliminar factura:', error);
-        alert('❌ Error de conexión. No se pudo eliminar la factura.');
-      }
-    }
-  };
-
-  // Llama a la función para obtener los datos cuando la página se carga
-  fetchInvoices();
-});
+  (window as any).viewInvoice = viewInvoice;
+  (window as any).editInvoice = editInvoice;
+  (window as any).deleteInvoice = deleteInvoice;
 </script>
-
-<style>
-  .invoices-container {
-    padding: 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-
-  
-  .subtitle {
-    color: #7f8c8d;
-    margin-bottom: 25px;
-    font-size: 16px;
-  }
-  
-  .toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    padding: 20px;
-    background: var(--bg-secondary);
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-  }
-  
-  .left {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  
-  .right {
-    display: flex;
-    gap: 12px;
-  }
-  
-  input, select {
-    padding: 10px 14px;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.95);
-    font-size: 14px;
-    transition: all 0.3s ease;
-  }
-  
-  input:focus, select:focus {
-    outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
-  }
-  
-  #search-input {
-    min-width: 300px;
-  }
-  
-  button {
-    padding: 10px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 500;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  
-  .primary {
-    background: #3498db;
-    color: white;
-  }
-  
-  .secondary {
-    background: #95a5a6;
-    color: white;
-  }
-  
-  .primary:hover {
-    background: #2980b9;
-    transform: translateY(-1px);
-  }
-  
-  .secondary:hover {
-    background: #7f8c8d;
-    transform: translateY(-1px);
-  }
-  
-  .table-container {
-    background: var(--bg-secondary);
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-  
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  
-  thead {
-    background: transparent;
-  }
-  
-  th {
-    padding: 15px 12px;
-    text-align: left;
-    font-weight: 600;
-    color: #2c3e50;
-    border-bottom: 2px solid rgba(52, 152, 219, 0.2);
-  }
-  
-  td {
-    padding: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: #34495e;
-  }
-  
-  tbody tr:hover {
-    background: rgba(52, 152, 219, 0.05);
-  }
-  
-  .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-top: 20px;
-  }
-  
-  .pagination button {
-    padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #2c3e50;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-  }
-  
-  .pagination button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  
-  .pagination button:not(:disabled):hover {
-    background: rgba(52, 152, 219, 0.1);
-  }
-  
-  #page-info {
-    color: #7f8c8d;
-    font-weight: 500;
-  }
-  
-  /* Modal styles */
-  .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-  }
-  
-  .modal-content {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 12px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    max-width: 600px;
-    width: 90%;
-    max-height: 80vh;
-    overflow-y: auto;
-  }
-  
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  }
-  
-  .modal-header h3 {
-    margin: 0;
-    color: #2c3e50;
-  }
-  
-  .close-btn {
-    background: none;
-    border: none;
-    font-size: 20px;
-    cursor: pointer;
-    color: #7f8c8d;
-    padding: 5px;
-  }
-  
-  .close-btn:hover {
-    color: #e74c3c;
-  }
-  
-  .modal-body {
-    padding: 20px;
-  }
-  
-  /* Status badges */
-  .status-badge {
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-  }
-  
-  .status-pendiente {
-    background: #f39c12;
-    color: white;
-  }
-  
-  .status-pagada {
-    background: #27ae60;
-    color: white;
-  }
-  
-  .status-vencida {
-    background: #e74c3c;
-    color: white;
-  }
-  
-  .status-cancelada {
-    background: #95a5a6;
-    color: white;
-  }
-  
-  /* Action buttons in table */
-  .action-btn {
-    padding: 4px 8px;
-    font-size: 12px;
-    margin: 0 2px;
-  }
-  
-  .btn-view {
-    background: #3498db;
-    color: white;
-  }
-  
-  .btn-edit {
-    background: #f39c12;
-    color: white;
-  }
-  
-  .btn-delete {
-    background: #e74c3c;
-    color: white;
-  }
-</style>
